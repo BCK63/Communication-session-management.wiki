@@ -1,0 +1,60 @@
+Welcome to the Communication-hall-reservation wiki!
+
+                                         
+Batches: {
+  _id: ObjectID,
+   batch_name: String,
+   hub: String,
+   coordinators: [{
+    name: String,
+    hash_password: String, 
+    }]
+}
+
+Admins: {
+  _id: ObjectID,
+  name: String,
+  hash_password: String,
+  email: String,
+  hub: String,
+}
+
+layouts: {
+  _id: ObjectID,
+  name: String,
+  timings: [{
+     start: Timestamp,
+     end: Timestamp,
+   }]
+}
+
+halls: {
+   _id: ObjectID,
+   name: String,
+   hub: String,
+   layout: ObjectID,
+   isAvailable: Boolean,
+}
+
+bookings: {
+  _id: ObjectID,
+  date: Date,
+  hall: ObjectID,
+  time: {
+     start: timestamp,
+     end: timestamp,
+   }
+  batch: String,
+  booked_by: String,
+}
+
+// json data for hall booking page sample 
+   {
+   slots: [{
+   start: time,
+   end: time,
+   isBooked: boolean,
+   batch: string,
+   bookedBy: String,
+   }]
+}
