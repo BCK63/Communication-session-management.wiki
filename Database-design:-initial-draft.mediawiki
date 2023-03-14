@@ -17,6 +17,7 @@ Admins: {
   hash_password: String,
   email: String,
   hub: String,
+  isReset: Boolean,
 }
 
 layouts: {
@@ -46,6 +47,25 @@ bookings: {
    }
   batch: String,
   booked_by: String,
+}
+
+approvals: {
+  _id: ObjectID,
+  type: ['delete', 'update', 'create'],
+  isApproved: Boolean,
+  approved_by: ObjectID,
+  requested_by: ObjectID,
+  target: {
+    target_id: ObjectID,
+    details: {
+      name: String,
+      password: String,
+      email: String,
+      hub: String,
+      isReset: Boolean,   
+         }
+       }
+
 }
 
 // json data for hall booking page sample 
