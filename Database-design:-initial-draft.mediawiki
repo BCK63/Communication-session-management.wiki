@@ -38,6 +38,8 @@ Batches: {
    trainer: ObjectID,
    coordinators: [{
     name: String,
+    email: String,
+    phone: String,
     hash_password: String, 
     }]
 }
