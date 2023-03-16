@@ -1,10 +1,41 @@
 Welcome to the Communication-hall-reservation wiki!
 
-                                         
+ 
+Schedules: {
+   _id: ObjectID,
+   date: Date,
+   batch: String,
+   time: TimeStamp,
+   book-type: ['hall', 'workspace'],
+   description: String,
+   scheduled_by: String,
+}
+
+Reports: {
+    _id: ObjectID,
+    batch: String,
+    start: TimeStamp,
+    end: TimeStamp,
+    description: String,
+    images: [imageName],
+    reported_by: String,
+}
+
+Tasks: {
+   date: Date
+   given_by: ObjectID,
+   title: String,
+   description: String,
+}
+
+
+
+                                        
 Batches: {
   _id: ObjectID,
    batch_name: String,
    hub: String,
+   trainer: ObjectID,
    coordinators: [{
     name: String,
     hash_password: String, 
@@ -26,6 +57,7 @@ layouts: {
   timings: [{
      start: Timestamp,
      end: Timestamp,
+     period: Timestamp,
    }]
 }
 
