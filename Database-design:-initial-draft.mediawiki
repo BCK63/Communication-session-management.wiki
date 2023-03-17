@@ -36,6 +36,7 @@ Batches: {
    batch_name: String,
    hub: String,
    trainer: ObjectID,
+   review_day: String,
    coordinators: [{
     name: String,
     email: String,
