@@ -1,9 +1,28 @@
 Welcome to the Communication-hall-reservation wiki!
 
- 
+Students: {
+  name: String,
+  email: String,
+  hashPassword: String,
+  hub: String,
+  role: 'coordinator' | 'student'
+  batch: String,
+  points: number,
+  fine: number,
+  commission: number
+} 
+
+fineLogs: {
+   who: string,
+   whom: string,
+   batch: string,
+   time: timestamp,
+}
+
 Schedules: {
    _id: ObjectID,
    date: Date,
+   type: 'communication' | 'feedback'
    batch: String,
    time: TimeStamp,
    book-type: ['hall', 'workspace'],
@@ -16,6 +35,8 @@ Reports: {
     batch: String,
     start: TimeStamp,
     end: TimeStamp,
+    type: 'session' | 'feedback'
+    title: String,
     description: String,
     images: [imageName],
     reported_by: String,
@@ -25,8 +46,39 @@ Tasks: {
    date: Date
    given_by: ObjectID,
    title: String,
+   hub: String,
    description: String,
+   type: 'individual' | 'batches' | 'shared' | 'sharedIndividual' | 'hub' |'SharedAndIndividual' | 'IndividualAndShared' | 'sharedAndBatches' | IndividualAndBatches' 
+   Individual: [String],
+   sharedIndividual: [String],
+   shared: [ObjectID],
+   
 }
+
+IndividualTasks : {
+       batch: string,
+       hub: string, 
+       student: objectID,
+       time: timestamp,
+       audio: filename,
+          type: 'individual' | 'batches' | 'shared' | 'sharedIndividual' | 'hub' |'SharedAndIndividual' | 'IndividualAndShared' | 'sharedAndBatches' | IndividualAndBatches' 
+   Individual: [String],
+   sharedIndividual: [String],
+   shared: [ObjectID],
+}
+
+
+DailyIndividualTasks: {
+   date: Date
+   given_by: ObjectID,
+   title: String,
+   description: String,
+   minimum: time,
+   expire: time,
+}
+
+
+
 
 
 
@@ -37,12 +89,12 @@ Batches: {
    hub: String,
    trainer: ObjectID,
    review_day: String,
-   coordinators: [{
-    name: String,
-    email: String,
-    phone: String,
-    hash_password: String, 
-    }]
+   feedback_day: String,
+   fine: number,
+   points: number,
+   fine_enabled: boolean,
+   commission_enabled: boolean,
+   coordinators: [ObjectID]
 }
 
 Admins: {
